@@ -1,5 +1,5 @@
 const jwt = require('jsonwebtoken');
-const { jwtSecret } = require('../config/config');
+const { jwtSecret } = require('../backend/config/config');
 const userModel = require('../models/userModel');
 const AppError = require('../utils/AppError');
 

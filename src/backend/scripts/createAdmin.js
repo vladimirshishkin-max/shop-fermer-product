@@ -4,6 +4,9 @@ const initSchema = require('../config/schema');
 const userModel = require('../models/userModel');
 const { normalizePhone } = require('../utils/phone');
 
+
+// Создание нового админа в консоле npm run create-admin -- "+79991234567" "ИмяАдмина" "Пароль"
+
 const [phoneArg, nameArg, passwordArg] = process.argv.slice(2);
 
 if (!phoneArg || !nameArg || !passwordArg) {

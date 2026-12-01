@@ -10,5 +10,10 @@ router.use('/products', require('./productRoutes'));
 
 router.use('/auth', require('./authRoutes'));
 
+router.use(require('./referenceRoutes'));
+
+router.use('/addresses', require('./addressRoutes'));
+
 module.exports = router;
 
+  
