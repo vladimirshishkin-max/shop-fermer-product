@@ -1,4 +1,4 @@
-const db = require('../backend/config/db');
+const db = require('../config/db');
 
 // Универсальная модель для простых справочников.
 // table, columns и selectSql заданы нами в коде, а не приходят из запросов, поэтому SQL безопасен.

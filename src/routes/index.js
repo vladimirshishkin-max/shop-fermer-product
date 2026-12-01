@@ -14,6 +14,10 @@ router.use(require('./referenceRoutes'));
 
 router.use('/addresses', require('./addressRoutes'));
 
+router.use('/cart', require('./cartRoutes'));
+
+router.use('/favorites', require('./favoriteRoutes'));
+
 module.exports = router;
 
   
