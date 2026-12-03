@@ -1,0 +1,75 @@
+@base = http://localhost:3000/api
+
+### Вход покупателя
+# @name loginCustomer
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{
+  "phone": "+79991112233",
+  "password": "password123"
+}
+
+###
+@customerToken = {{loginCustomer.response.body.token}}
+
+@productId = 2
+
+### 1. Получить корзину
+GET {{base}}/cart
+Authorization: Bearer {{customerToken}}
+
+### 2. Добавить товар
+POST {{base}}/cart/items
+Authorization: Bearer {{customerToken}}
+Content-Type: application/json
+
+{
+  "product_id": {{productId}},
+  "quantity": 1
+}
+
+### 3. Получить корзину после добавления
+GET {{base}}/cart
+Authorization: Bearer {{customerToken}}
+
+### 4. Увеличить количество
+PUT {{base}}/cart/items/{{productId}}
+Authorization: Bearer {{customerToken}}
+Content-Type: application/json
+
+{
+  "quantity": 6
+}
+
+### 5. Удалить товар
+DELETE {{base}}/cart/items/{{productId}}
+Authorization: Bearer {{customerToken}}
+
+### 6. Очистить корзину
+DELETE {{base}}/cart
+Authorization: Bearer {{customerToken}}
+
+@addressId = 3
+
+### Создать заказ
+POST {{base}}/orders
+Authorization: Bearer {{customerToken}}
+Content-Type: application/json
+
+{
+  "address_id": {{addressId}},
+  "comment": "Позвонить перед доставкой"
+}
+
+### Получить историю заказов
+GET {{base}}/orders
+Authorization: Bearer {{customerToken}}
+
+### Получить подробности заказа
+GET {{base}}/orders/1
+Authorization: Bearer {{customerToken}}
+
+### Получить чужой или несуществующий заказ
+GET {{base}}/orders/2
+Authorization: Bearer {{customerToken}}

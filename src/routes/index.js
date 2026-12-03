@@ -18,6 +18,8 @@ router.use('/cart', require('./cartRoutes'));
 
 router.use('/favorites', require('./favoriteRoutes'));
 
+router.use('/orders', require('./orderRoutes'));
+
 module.exports = router;
 
   
