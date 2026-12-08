@@ -1,0 +1,6 @@
+/* Корзина */
+.cart-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; margin-top: 24px; }
+.cart-total { font: 700 32px/40px 'Playfair Display', Georgia, serif; }
+.cart-total .btn { margin-left: 16px; vertical-align: middle; }
+.actions { text-align: right; }
+.actions { text-align: right; }

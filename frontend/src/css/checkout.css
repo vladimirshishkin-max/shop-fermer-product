@@ -1,0 +1,11 @@
+/* Оформление заказа */
+.row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+.order-list li { display: flex; justify-content: space-between; padding: 8px 0; }
+.order-total { display: flex; justify-content: space-between; margin: 12px 0 16px; padding-top: 12px; border-top: 1px solid #E3DDD0; font: 700 28px/36px 'Playfair Display', Georgia, serif; }
+.radio-line { font-weight: 400; }
+.radio-line input { display: inline-block; width: auto; margin: 0 8px 0 0; }
+
+@media (max-width: 800px) {
+  .row-2, .row-3 { grid-template-columns: 1fr; }
+}

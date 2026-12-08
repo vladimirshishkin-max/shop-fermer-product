@@ -1,0 +1,13 @@
+/* Статус заказа */
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 24px 0 32px; padding: 0; list-style: none; }
+.steps li { padding: 14px; border: 2px solid #E3DDD0; border-radius: 12px; background: #FFFFFF; text-align: center; font-weight: 700; color: #6E6A63; }
+.steps li.done { border-color: #4A7C59; color: #3E6649; }
+.steps li.current { border-color: #E67E22; background: #FBE6CF; color: #2C2C2C; }
+.order-box { margin-bottom: 16px; }
+
+/* Всплывающее уведомление (toast) */
+.toast { position: fixed; right: 20px; bottom: 20px; max-width: 360px; padding: 14px 18px; border-radius: 12px; background: #3E6649; color: #FFFFFF; font-weight: 700; box-shadow: 0 8px 24px rgba(44, 44, 44, 0.25); }
+
+@media (max-width: 800px) {
+  .steps { grid-template-columns: 1fr; }
+}

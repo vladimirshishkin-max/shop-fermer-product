@@ -1,0 +1,6 @@
+/* О магазине */
+.text { max-width: 820px; }
+.text .lead { font-size: 18px; line-height: 28px; }
+.assortment li { padding: 14px 0; border-bottom: 1px solid #E3DDD0; }
+.assortment strong { display: block; font-size: 18px; }
+.text .btn { margin-top: 24px; }

@@ -1,0 +1,12 @@
+/* Главная страница */
+.hero { display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; align-items: center; margin-bottom: 56px; }
+.hero p.lead { max-width: 520px; font-size: 18px; line-height: 28px; margin-bottom: 24px; }
+.delivery-info { background: #6B4F3A; color: #F5F1E8; border-radius: 18px; padding: 28px; }
+.delivery-info h3 { color: #F5F1E8; }
+.delivery-info li { padding: 10px 0; border-top: 1px dashed #E3DDD0; }
+.delivery-info li:first-child { border-top: 0; }
+.section { margin-bottom: 56px; }
+
+@media (max-width: 800px) {
+  .hero { grid-template-columns: 1fr; }
+}

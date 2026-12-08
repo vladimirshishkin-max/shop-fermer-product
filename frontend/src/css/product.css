@@ -1,0 +1,20 @@
+/* Страница товара */
+.breadcrumbs { margin-bottom: 20px; font-size: 14px; color: #6E6A63; }
+.breadcrumbs a { color: #6E6A63; }
+.product { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+.product .img { height: 420px; border-radius: 18px; }
+.big-price { font-size: 32px; font-weight: 700; margin-bottom: 16px; }
+.buy-row { display: flex; align-items: center; flex-wrap: wrap; margin-bottom: 16px; }
+.buy-row label { margin: 0 16px 0 0; }
+.buy-row input { display: inline-block; width: 90px; }
+.buy-row .btn { margin-right: 12px; }
+.specs { width: 100%; border-collapse: collapse; margin-bottom: 24px; }
+.specs th, .specs td { padding: 12px 0; text-align: left; border-bottom: 1px solid #E3DDD0; }
+.specs th { width: 150px; color: #6E6A63; font-weight: 400; }
+.nutrition { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.nutrition b { display: block; font: 600 28px/36px 'Playfair Display', Georgia, serif; }
+
+@media (max-width: 800px) {
+  .product { grid-template-columns: 1fr; }
+  .product .img { height: 260px; }
+}

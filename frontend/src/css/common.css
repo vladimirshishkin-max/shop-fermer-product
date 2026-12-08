@@ -1,0 +1,136 @@
+/* Цвета из макета:
+   бежевый #F5F1E8, тёмно-бежевый #EDE7DA, коричневый #6B4F3A, белый #FFFFFF,
+   зелёный #4A7C59, тёмно-зелёный #3E6649, оранжевый #E67E22, тёмно-оранжевый #CF6D15,
+   тёмно-серый #2C2C2C, дымчатый серый #6E6A63, песочный #E3DDD0 */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Lato', Arial, sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+  color: #2C2C2C;
+  background: #F5F1E8;
+}
+
+/* Заголовки (Playfair Display) */
+h1, h2, h3, .logo { font-family: 'Playfair Display', Georgia, serif; margin: 0 0 16px; }
+h1 { font-size: 56px; line-height: 64px; font-weight: 700; }
+h2 { font-size: 40px; line-height: 48px; font-weight: 700; }
+h3 { font-size: 28px; line-height: 36px; font-weight: 600; }
+p { margin: 0 0 16px; }
+ul { margin: 0; padding: 0; list-style: none; }
+a { color: #3E6649; }
+a:hover { color: #6B4F3A; }
+
+.container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+main { padding: 40px 0 64px; min-height: 60vh; }
+.muted { color: #6E6A63; }
+.small { font-size: 14px; line-height: 20px; }
+
+/* Шапка */
+.header { background: #FFFFFF; border-bottom: 1px solid #E3DDD0; }
+.header-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; padding-top: 16px; padding-bottom: 16px; }
+.logo { margin: 0; font-size: 28px; line-height: 36px; font-weight: 700; color: #3E6649; text-decoration: none; }
+.header nav a { margin-left: 20px; font-weight: 700; color: #2C2C2C; text-decoration: none; }
+.header nav a:hover, .header nav a.active { color: #3E6649; }
+
+/* Подвал */
+.footer { background: #6B4F3A; color: #F5F1E8; padding: 40px 0; }
+.footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; }
+.footer-inner div { margin-bottom: 16px; }
+.footer a { display: block; color: #F5F1E8; text-decoration: none; }
+.footer a:hover { text-decoration: underline; }
+.footer .logo { color: #F5F1E8; }
+
+/* Кнопки */
+.btn {
+  display: inline-block;
+  padding: 11px 22px;
+  border: 2px solid #E67E22;
+  border-radius: 10px;
+  background: #E67E22;
+  color: #2C2C2C;
+  font: 700 16px/24px 'Lato', Arial, sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn:hover { background: #CF6D15; border-color: #CF6D15; color: #2C2C2C; }
+.btn-green { background: #3E6649; border-color: #3E6649; color: #FFFFFF; }
+.btn-green:hover { background: #6B4F3A; border-color: #6B4F3A; color: #FFFFFF; }
+.btn-outline { background: transparent; border-color: #6B4F3A; color: #6B4F3A; }
+.btn-outline:hover { background: #6B4F3A; border-color: #6B4F3A; color: #FFFFFF; }
+.btn-small { padding: 6px 14px; font-size: 14px; line-height: 20px; }
+
+/* Формы */
+label { display: block; margin-bottom: 16px; font-weight: 700; }
+input, select, textarea {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 11px 14px;
+  border: 1px solid #E3DDD0;
+  border-radius: 10px;
+  background: #FFFFFF;
+  font: 400 16px/24px 'Lato', Arial, sans-serif;
+  color: #2C2C2C;
+}
+.error { display: block; margin-top: 4px; color: #A63A1F; font-size: 14px; line-height: 20px; }
+
+/* Белый блок и две колонки (корзина, оформление, кабинет) */
+.box { background: #FFFFFF; border: 1px solid #E3DDD0; border-radius: 16px; padding: 24px; }
+.two-columns { display: grid; grid-template-columns: 1fr 340px; gap: 32px; align-items: start; }
+
+/* Таблицы (корзина, избранное, состав заказа) */
+.table-wrap { overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; background: #FFFFFF; }
+.table th, .table td { padding: 14px 16px; text-align: left; border-bottom: 1px solid #E3DDD0; }
+.table th { background: #EDE7DA; font-size: 14px; }
+.table input { width: 80px; margin: 0; }
+.table a { color: #2C2C2C; font-weight: 700; text-decoration: none; }
+.right { text-align: right !important; }
+
+/* Карточки товаров */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 24px; }
+.card { background: #FFFFFF; border: 1px solid #E3DDD0; border-radius: 16px; overflow: hidden; }
+.card-body { padding: 16px 18px 18px; }
+.card .category { margin: 0; color: #3E6649; font-size: 14px; line-height: 20px; font-weight: 700; }
+.card h3 { margin: 4px 0; font-size: 22px; line-height: 28px; }
+.card h3 a { color: #2C2C2C; text-decoration: none; }
+.card .weight { margin-bottom: 8px; color: #6E6A63; font-size: 14px; }
+.price { font-size: 20px; font-weight: 700; }
+.card .btn { margin-top: 8px; }
+
+/* Фото товара: файл лежит в папке images/, см. <img> в карточке */
+.img { height: 180px; background: #E3DDD0; overflow: hidden; }
+.img img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* Категории-ссылки */
+.categories { margin-bottom: 24px; }
+.categories a { display: inline-block; margin: 0 8px 8px 0; padding: 8px 18px; border: 1px solid #E3DDD0; border-radius: 999px; background: #FFFFFF; color: #2C2C2C; font-weight: 700; text-decoration: none; }
+.categories a:hover { border-color: #4A7C59; }
+.categories a.active { background: #3E6649; border-color: #3E6649; color: #FFFFFF; }
+
+@media (max-width: 800px) {
+  h1 { font-size: 40px; line-height: 48px; }
+  h2 { font-size: 32px; line-height: 40px; }
+  .container { padding: 0 16px; }
+  .header nav { margin-top: 12px; }
+  .header nav a { margin: 0 16px 0 0; }
+  .two-columns { grid-template-columns: 1fr; }
+}
+
+/* ---- Добавки для React-версии ---- */
+.card .btn { margin-right: 6px; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-outline.on { background: #6B4F3A; color: #FFFFFF; }
+.note { padding: 40px 0; text-align: center; color: #6E6A63; }
+.note .btn { margin-top: 12px; }
+
+/* Всплывающие уведомления (toast): стопка в правом нижнем углу */
+.toast-box { position: fixed; right: 20px; bottom: 20px; z-index: 50; display: grid; gap: 10px; max-width: calc(100vw - 40px); }
+.toast-box .toast { position: static; display: flex; justify-content: space-between; align-items: center; }
+.toast-error { background: #A63A1F; }
+.toast-close { margin-left: 14px; border: 0; background: none; color: #FFFFFF; font-size: 22px; line-height: 1; cursor: pointer; }
+.toast { padding: 14px 18px; border-radius: 12px; background: #3E6649; color: #FFFFFF; font-weight: 700; box-shadow: 0 8px 24px rgba(44, 44, 44, 0.25); }
