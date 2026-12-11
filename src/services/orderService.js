@@ -1,8 +1,11 @@
+
 const { randomBytes } = require('crypto');
+const bcrypt = require('bcryptjs');
 
 const db = require('../config/db');
 const orderModel = require('../models/orderModel');
 const addressModel = require('../models/addressModel');
+const userModel = require('../models/userModel');
 const AppError = require('../utils/AppError');
 
 function generateOrderNumber() {
@@ -43,19 +46,14 @@ function checkCartItems(items) {
 
 function createOrder(userId, { addressId, comment }) {
   const transaction = db.transaction(() => {
-    // Проверяем, что адрес принадлежит пользователю и активен.
     const address = addressModel.getOwned(addressId, userId);
 
     if (!address) {
       throw new AppError(404, 'Адрес не найден');
     }
 
-    // Получаем актуальное содержимое корзины.
     const items = orderModel.getCartItems(userId);
-
-    // Проверяем доступность товаров и рассчитываем сумму.
     const totalKop = checkCartItems(items);
-
     const statusId = orderModel.getStatusId('Принят');
 
     if (!statusId) {
@@ -73,7 +71,6 @@ function createOrder(userId, { addressId, comment }) {
       comment,
     });
 
-    // Сохраняем позиции и списываем товары со склада.
     for (const item of items) {
       const updated = orderModel.decreaseStock(
         item.product_id,
@@ -95,13 +92,11 @@ function createOrder(userId, { addressId, comment }) {
       });
     }
 
-    // Очищаем корзину только после успешного оформления.
     orderModel.clearCart(userId);
 
     return orderId;
   });
 
-  // При любой ошибке все изменения откатываются.
   const orderId = transaction.immediate();
 
   return getOrderDetails(orderId, userId);
@@ -124,8 +119,163 @@ function getUserOrders(userId) {
   return orderModel.getAllByUserId(userId);
 }
 
+function getAllOrders() {
+  return orderModel.getAllOrders();
+}
+
+function getAdminOrderDetails(orderId) {
+  const order = orderModel.getByIdForAdmin(orderId);
+
+  if (!order) {
+    throw new AppError(404, 'Заказ не найден');
+  }
+
+  return {
+    ...order,
+    items: orderModel.getItemsByOrderId(orderId),
+  };
+}
+
+// Общая транзакционная операция отмены.
+// userId передаётся при отмене клиентом.
+// Для администратора userId остаётся null.
+function cancelOrderTransaction(orderId, userId = null) {
+  const transaction = db.transaction(() => {
+    const order = orderModel.getForCancellation(orderId, userId);
+
+    if (!order) {
+      throw new AppError(404, 'Заказ не найден');
+    }
+
+    if (order.status_name === 'Отменён') {
+      throw new AppError(409, 'Заказ уже отменён');
+    }
+
+    if (order.status_name !== 'Принят') {
+      throw new AppError(
+        409,
+        'Отменить можно только заказ со статусом «Принят»'
+      );
+    }
+
+    const cancelledStatusId = orderModel.getStatusId('Отменён');
+
+    if (!cancelledStatusId) {
+      throw new AppError(500, 'Статус «Отменён» не найден');
+    }
+
+    const items = orderModel.getItemsForStockRestore(orderId);
+
+    if (items.length === 0) {
+      throw new AppError(409, 'В заказе отсутствуют товары');
+    }
+
+    // Возвращаем все товары на склад.
+    for (const item of items) {
+      const updated = orderModel.increaseStock(
+        item.product_id,
+        item.quantity
+      );
+
+      if (!updated) {
+        throw new AppError(
+          500,
+          `Не удалось вернуть товар ${item.product_id} на склад`
+        );
+      }
+    }
+
+    // Изменяем статус только после возврата всех товаров.
+    const updated = orderModel.updateStatus(
+      orderId,
+      cancelledStatusId
+    );
+
+    if (!updated) {
+      throw new AppError(409, 'Не удалось изменить статус заказа');
+    }
+
+    return orderId;
+  });
+
+  transaction.immediate();
+}
+
+// Отмена заказа клиентом с повторной проверкой пароля.
+async function cancelCustomerOrder(orderId, userId, password) {
+  if (typeof password !== 'string' || password.length === 0) {
+    throw new AppError(400, 'Введите пароль для подтверждения отмены');
+  }
+
+  // Сначала проверяем принадлежность заказа пользователю.
+  const order = orderModel.getForCancellation(orderId, userId);
+
+  if (!order) {
+    throw new AppError(404, 'Заказ не найден');
+  }
+
+  if (order.status_name !== 'Принят') {
+    throw new AppError(
+      409,
+      'Отменить можно только заказ со статусом «Принят»'
+    );
+  }
+
+  const passwordHash = userModel.findPasswordHashById(userId);
+
+  if (!passwordHash) {
+    throw new AppError(401, 'Не удалось подтвердить пользователя');
+  }
+
+  const passwordMatches = await bcrypt.compare(password, passwordHash);
+
+  if (!passwordMatches) {
+    throw new AppError(401, 'Неверный пароль');
+  }
+
+  // Внутри транзакции повторно проверяется статус и владелец.
+  cancelOrderTransaction(orderId, userId);
+
+  return getOrderDetails(orderId, userId);
+}
+
+// Административная смена статуса.
+function updateOrderStatus(orderId, statusName) {
+  const order = orderModel.getByIdForAdmin(orderId);
+
+  if (!order) {
+    throw new AppError(404, 'Заказ не найден');
+  }
+
+  const statusId = orderModel.getStatusId(statusName);
+
+  if (!statusId) {
+    throw new AppError(400, 'Неизвестный статус заказа');
+  }
+
+  if (statusName === 'Отменён') {
+    cancelOrderTransaction(orderId);
+    return getAdminOrderDetails(orderId);
+  }
+
+  if (order.status_name === 'Отменён') {
+    throw new AppError(
+      409,
+      'Нельзя изменить статус уже отменённого заказа'
+    );
+  }
+
+  orderModel.updateStatus(orderId, statusId);
+
+  return getAdminOrderDetails(orderId);
+}
+
 module.exports = {
   createOrder,
   getUserOrders,
   getOrderDetails,
+  getAllOrders,
+  getAdminOrderDetails,
+  updateOrderStatus,
+  cancelCustomerOrder,
 };

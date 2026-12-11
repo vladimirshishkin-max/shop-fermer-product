@@ -20,6 +20,8 @@ router.use('/favorites', require('./favoriteRoutes'));
 
 router.use('/orders', require('./orderRoutes'));
 
+router.use('/admin', require('./adminRoutes'));
+
 module.exports = router;
 
   

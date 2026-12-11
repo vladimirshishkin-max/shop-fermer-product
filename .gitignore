@@ -6,3 +6,4 @@ data/
 requests.http
 http-client.env.json
 catr.http
+admin.http 

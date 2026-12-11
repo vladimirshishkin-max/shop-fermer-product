@@ -1,3 +1,4 @@
+
 const orderService = require('../services/orderService');
 const { parseId, optionalString } = require('../utils/validate');
 const { kopToRub } = require('../utils/money');
@@ -79,4 +80,25 @@ exports.getOne = (req, res) => {
   const order = orderService.getOrderDetails(orderId, req.user.id);
 
   res.json(toDto(order));
+};
+
+// Отмена заказа клиентом с повторным вводом пароля
+exports.cancel = async (req, res, next) => {
+  try {
+    const orderId = parseId(req.params.id);
+    const password = req.body?.password;
+
+    const order = await orderService.cancelCustomerOrder(
+      orderId,
+      req.user.id,
+      password
+    );
+
+    res.json({
+      message: 'Заказ успешно отменён',
+      order: toDto(order),
+    });
+  } catch (error) {
+    next(error);
+  }
 };

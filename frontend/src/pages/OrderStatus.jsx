@@ -5,7 +5,6 @@ import { useToast } from '../context/Toast.jsx';
 import { Loading, ErrorNote } from '../components/Common.jsx';
 import { fmtDate, money, packLabel } from '../utils.js';
 
-// статус в базе → подпись на странице
 const STEPS = [
   ['Принят', 'Заказ принят'],
   ['В доставке', 'Заказ передан в доставку'],
@@ -17,9 +16,9 @@ export default function OrderStatus() {
   const toast = useToast();
   const [order, setOrder] = useState(null);
   const [error, setError] = useState('');
+  const [cancelling, setCancelling] = useState(false);
   const lastStatus = useRef(null);
 
-  // обновляем статус каждые 15 секунд; при смене показываем уведомление
   useEffect(() => {
     let stopped = false;
     const load = () => api('/orders/' + id).then((o) => {
@@ -35,13 +34,37 @@ export default function OrderStatus() {
     load();
     const timer = setInterval(load, 15000);
     return () => { stopped = true; clearInterval(timer); };
-  }, [id]); // eslint-disable-line
+  }, [id]); 
 
   if (error) return <ErrorNote message={error} />;
   if (!order) return <Loading />;
 
   const current = STEPS.findIndex((s) => s[0] === order.status);
   const a = order.address;
+
+  const cancelOrder = async () => {
+     const password = window.prompt('Для подтверждения отмены введите пароль от аккаунта:');
+     if (password === null) return;              
+     if (!password.trim()) {
+       toast('Введите пароль для подтверждения отмены', 'error');
+       return;
+     }
+     setCancelling(true);
+     try {
+      const res = await api('/orders/' + id + '/cancel', {
+        method: 'POST',                         
+        body: { password },                     
+      });
+      const updatedOrder = res.order;           
+      lastStatus.current = updatedOrder.status; 
+      setOrder(updatedOrder);
+      toast(res.message || 'Заказ отменён. Товары возвращены на склад.', 'success');
+    } catch (e) {
+      toast(e.message || 'Не удалось отменить заказ', 'error');
+    } finally {
+      setCancelling(false);
+    }
+  };
 
   return (
     <>
@@ -55,6 +78,14 @@ export default function OrderStatus() {
             {STEPS.map((s, i) => <li key={s[0]} className={i < current ? 'done' : i === current ? 'current' : ''}>{s[1]}</li>)}
           </ol>
         )}
+
+      {order.status === 'Принят' && (
+        <p>
+          <button className="btn btn-outline" onClick={cancelOrder} disabled={cancelling}>
+            {cancelling ? 'Отмена...' : 'Отменить заказ'}
+          </button>
+        </p>
+      )}
 
       <div className="box order-box">
         <h3>Состав заказа</h3>
