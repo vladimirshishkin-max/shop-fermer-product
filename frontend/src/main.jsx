@@ -17,6 +17,7 @@ import './css/account.css';
 import './css/order.css';
 import './css/about.css';
 import './css/delivery.css';
+import './css/admin.css';
 
 createRoot(document.getElementById('root')).render(
   <BrowserRouter>

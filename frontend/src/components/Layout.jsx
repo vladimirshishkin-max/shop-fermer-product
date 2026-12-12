@@ -8,8 +8,7 @@ export default function Layout() {
   const { cartCount, favs } = useShop();
   const { user } = useAuth();
   const { pathname } = useLocation();
-
-  // при переходе на другую страницу — наверх
+  
   useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
 
   return (
@@ -24,6 +23,7 @@ export default function Layout() {
             <NavLink to="/favorites">Избранное ({favs.size})</NavLink>
             <NavLink to="/cart">Корзина ({cartCount})</NavLink>
             <NavLink to="/account">{user ? user.full_name.split(' ')[0] : 'Войти'}</NavLink>
+            {user && user.role === 'admin' && <NavLink to="/admin">Админка</NavLink>}
           </nav>
         </div>
       </header>
